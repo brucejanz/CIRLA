@@ -21,10 +21,10 @@
   "copy": "https://web.archive.org/web/20010628093802/http://www.isama.org:80/"
  },
  "http://www.acs-aec.ca/": {
-  "copy": "https://web.archive.org/web/20010720152038/http://www.acs-aec.ca:80/"
+  "now": "https://acs-metropolis.ca/en"
  },
  "http://www.muc.muohio.edu/~ais/index.html": {
-  "copy": "https://web.archive.org/web/20010414051247/http://www.muc.muohio.edu:80/~ais/index.html"
+  "now": "https://interdisciplinarystudies.org/"
  },
  "http://www.arts.uq.edu.au/cccs/": {
   "copy": "https://web.archive.org/web/20010617072437/http://www.arts.uq.edu.au:80/cccs/"
@@ -36,7 +36,7 @@
   "copy": "https://web.archive.org/web/20010602205800/http://www.duke.edu:80/literature/CIS.html"
  },
  "http://www.emory.edu/COLLEGE/ILA/ila.html": {
-  "copy": "https://web.archive.org/web/20010717041545/http://www.emory.edu:80/college/ILA/ila.html"
+  "now": "https://ila.emory.edu/"
  },
  "http://www.hssfc.ca/": {
   "copy": "https://web.archive.org/web/20010720062425/http://www.hssfc.ca:80/"
@@ -45,7 +45,7 @@
   "copy": "https://web.archive.org/web/20010605233548/http://www.sshrc.ca:80/english/links/linkscholarly.html"
  },
  "http://jefferson.village.virginia.edu/": {
-  "copy": "https://web.archive.org/web/20010530215153/http://jefferson.village.virginia.edu:80/"
+  "now": "https://www.iath.virginia.edu/"
  },
  "http://www.emerson.edu/acadepts/institute/mission.html": {
   "copy": "https://web.archive.org/web/20010620120724/http://www.emerson.edu:80/acadepts/institute/mission.html"
@@ -57,7 +57,7 @@
   "now": "https://www.parklandinstitute.ca/"
  },
  "http://www.radcliffe.edu/about/index.html": {
-  "copy": "https://web.archive.org/web/20010604153631/http://www.radcliffe.edu:80/about/index.html"
+  "now": "https://www.radcliffe.harvard.edu/about-the-institute"
  },
  "http://www.robarts.yorku.ca/": {
   "now": "https://www.yorku.ca/research/robarts/"
@@ -90,10 +90,10 @@
   "copy": "https://web.archive.org/web/20010711164334/http://www.usfca.edu:80/philosophy/discours.htm"
  },
  "http://www.cep.unt.edu/enethics.html": {
-  "copy": "https://web.archive.org/web/20010616140123/http://www.cep.unt.edu:80/enethics.html"
+  "now": "https://www.pdcnet.org/enviroethics"
  },
  "http://www.uni-karlsruhe.de/~ed01/Hyle/concept.htm": {
-  "copy": "https://web.archive.org/web/20010624110108/http://www.uni-karlsruhe.de:80/~ed01/Hyle/concept.htm"
+  "now": "https://www.hyle.org/"
  },
  "http://wolf.its.ilstu.edu/injustice/": {
   "copy": "https://web.archive.org/web/20010627041603/http://wolf.its.ilstu.edu:80/injustice/"
@@ -102,10 +102,16 @@
   "now": "https://www.imprint.co.uk/product/jcs/"
  },
  "http://www.ume.maine.edu/~jmb/": {
-  "copy": "https://web.archive.org/web/20010520030219/http://www.ume.maine.edu:80/~jmb/"
+  "now": "https://jmb-online.com/"
+ },
+ "http://www.api-network.com/mc/": {
+  "now": "https://journal.media-culture.org.au/"
  },
  "http://www.media.academic.chula.ac.th/manusya/": {
   "copy": "https://web.archive.org/web/20010603164032/http://www.media.academic.chula.ac.th:80/manusya/"
+ },
+ "http://muse.jhu.edu/journals/modernism-modernity/index.html": {
+  "now": "https://muse.jhu.edu/journal/131"
  },
  "http://www.umanitoba.ca/publications/mosaic/home.shtml": {
   "copy": "https://web.archive.org/web/20010628002507/http://www.umanitoba.ca:80/publications/mosaic/home.shtml"
@@ -114,10 +120,10 @@
   "copy": "https://web.archive.org/web/20010813193236/http://www2.psy.uq.edu.au:80/CogPsych/Noetica/"
  },
  "http://jefferson.village.virginia.edu/pmc/contents.all.html": {
-  "copy": "https://web.archive.org/web/20010603122159/http://jefferson.village.virginia.edu:80/pmc/contents.all.html"
+  "now": "https://www.pomoculture.org/"
  },
  "http://www.rz.uni-frankfurt.de/protosociology/": {
-  "copy": "https://web.archive.org/web/20010619135753/http://www.rz.uni-frankfurt.de:80/protosociology/"
+  "now": "https://www.protosociology.de/"
  },
  "http://www.clas.ufl.edu/ipsa/journal/index.htm": {
   "now": "https://www.psyartjournal.com/"
@@ -135,7 +141,7 @@
   "copy": "https://web.archive.org/web/20010619093457/http://darkwing.uoregon.edu:80/~ucurrent/home.html"
  },
  "http://www.echonyc.com/~women/": {
-  "copy": "https://web.archive.org/web/20010720110516/http://www.echonyc.com:80/~women/"
+  "now": "https://www.womenandperformance.org/"
  },
  "http://www.chass.utoronto.ca/epc/chwp/": {
   "copy": "https://web.archive.org/web/20010628074822/http://www.chass.utoronto.ca:80/epc/chwp/"
