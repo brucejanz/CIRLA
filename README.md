@@ -4,6 +4,7 @@ An archive of the Centre for Interdisciplinary Research in the Liberal Arts (CIR
 
 - `content/`: the text of each page, as plain HTML fragments taken from the Centre's old website. Edit these to change a page.
 - `scripts/build.mjs`: turns `content/` into the site. Page names, notes and the home page text are set here.
+- `links.json`: what the December 2026 link check found for each outside link that had moved (`now`), survives only as an Internet Archive copy (`copy`) or has neither (`gone`).
 - `assets/`: posters, the Dianoia cover, styles, fonts and search.
 - `docs/`: the finished site. Rebuilt each time, so don't edit it by hand.
 

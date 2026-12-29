@@ -7,6 +7,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 const NAME = 'Centre for Interdisciplinary Research in the Liberal Arts', EMAIL = 'bruce.janz@ucf.edu';
 const WAYBACK = 'https://web.archive.org/web/2001/';
+// links.json: what the December 2026 link check found. now = new address, copy = saved Internet Archive copy, gone = neither. Links not listed are left alone.
+const LINKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'links.json'), 'utf8'));
 const CONFS = {
   1996: { title: 'Liberal Arts and the Future of University Education', when: '10-12 May 1996, Banff Centre for Conferences', bar: '#d8301a', on: '#fff', imgs: [['poster-1996b.png', 625, 357, 'Poster: liberal arts and the future of university education, in many typefaces on red and black'], ['poster-1996a.jpg', 451, 456, 'Poster picture: rows of leaning, brightly coloured towers among trees, titled Rehearsing Possible Futures: Finding Room in the Ivory Tower']], credit: 'Poster by Janice Mackett-Stout', also: 'CIRLA’s second conference, held with the University of Alberta’s Women in Scholarship, Engineering, Science and Technology (WISEST) and its United Church Chaplaincy.' },
   1998: { title: 'Generating Surprises: The Post/Disciplinary University', when: '7-10 May 1998, Banff Centre for Conferences', bar: '#ffe81a', on: '#14183c', imgs: [['poster-1998.jpg', 777, 1190, 'Poster: a yellow ribbon reading Cirla ’98 Generating Surprises unrolls over a face built from diagrams, formulas and handwriting']], credit: 'Poster by Keith B. Harder', also: 'CIRLA’s third conference.' },
@@ -27,7 +29,7 @@ const NOTES = {
   'program-1998': 'As last revised on 8 April 1998, before the conference. Speakers marked * were still to be confirmed. Breaks, and places still marked “to be announced”, are left out. No abstracts survive for this conference.',
   'program-2002': 'From the last schedule on file, updated in late April 2002. Every title links to its abstract.',
   'abstracts-2002': 'Abstracts for the papers in the final program. Where a presenter had posted a longer text, only the abstract is given here. Affiliations are those of 2002. If one of these is yours and you would like it changed or removed, please write to the address below.',
-  links: 'CIRLA’s guide to interdisciplinary work on the web, last modified in April 2001. Many of these sites have gone. The <span class="arch demo" role="img" aria-label="archive"></span> beside each looks for a copy saved by the Internet Archive around then.',
+  links: 'CIRLA’s guide to interdisciplinary work on the web, last modified in April 2001. The links were checked in December 2026. Most of these pages have gone, so their titles now open a copy saved by the Internet Archive and are marked <span class="saved"></span>. Beside the other links, the <span class="arch demo" role="img" aria-label="archive"></span> looks for an archived copy.',
   'cirla-l': 'An electronic mailing list for interdisciplinary dialogue on all matters related to the liberal arts and sciences. CIRLA’s page for it was created in January 1996. The list no longer runs.',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -58,10 +60,15 @@ ${body}
 `;
 for (const [p, [title, , year]] of Object.entries(PAGES)) {
   let html = fs.readFileSync(path.join(ROOT, 'content', p + '.html'), 'utf8');
-  if (p === 'links') html = html.replace(/<a class="x" href="([^"]+)">([\s\S]*?)<\/a>/g, (_, u, t) => `<a href="${u}">${t}</a><a class="arch" href="${WAYBACK}${u}" title="Look for an archived copy" aria-label="Archived copy of ${esc(text(t))}"></a>`);
+  if (p === 'links') html = html.replace(/<a class="x" href="([^"]+)">([\s\S]*?)<\/a>/g, (_, u, t) => {
+    const was = u.replace(/&amp;/g, '&'), l = LINKS[was] ?? {};
+    if (l.gone) return `${t} <span class="gone">(no longer available)</span>`;
+    if (l.copy) return `<a class="saved" href="${esc(l.copy)}" title="Copy saved by the Internet Archive in ${l.copy.slice(28, 32)}. Original address: ${esc(was)}">${t}</a>`;
+    return `<a href="${l.now ? esc(l.now) : u}">${t}</a><a class="arch" href="${WAYBACK}${u}" title="Look for an archived copy" aria-label="Archived copy of ${esc(text(t))}"></a>`;
+  });
   // search entries: whole abstracts, otherwise each paragraph or list item
   if (/^abstracts/.test(p)) for (const [, id, a] of html.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)) index.push([p, text(a), id]);
-  else { let id = ''; for (const [, tag, at, t] of html.matchAll(/<(h2|h3|h4|section|p|li|dd)\b([^>]*)>((?:(?!<(?:h2|h3|h4|section|p|li|dd)\b)[\s\S])*)/g)) { const m = at.match(/id="([^"]+)"/); if (m) id = m[1]; else if (tag === 'h2') id = ''; const x = text(t); if (x.length > 3) index.push([p, x, id]); } }
+  else { let id = ''; for (const [, tag, at, t] of html.matchAll(/<(h2|h3|h4|section|p|li|dd)\b([^>]*)>((?:(?!<(?:h2|h3|h4|section|p|li|dd)\b)[\s\S])*)/g)) { const m = at.match(/id="([^"]+)"/); if (m) id = m[1]; else if (tag === 'h2') id = ''; const x = text(t.replace(/ <span class="gone">.*?<\/span>/g, '')); if (x.length > 3) index.push([p, x, id]); } }
   const c = year && CONFS[year], over = c && p === 'cirla-' + year;
   const heads = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
   const arts = [...html.matchAll(/<article id="([^"]+)"><h3>[\s\S]*?<p class="who"><b>([\s\S]*?)<\/b>/g)];
